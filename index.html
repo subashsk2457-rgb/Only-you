@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey Wasiza ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+    background: linear-gradient(to bottom right, #ff9ec4, #ffc0cb);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+h1 {
+    font-size: 35px;
+    color: red;
+}
+
+p {
+    font-size: 18px;
+    color: #333;
+    max-width: 90%;
+    margin: auto;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    margin: 15px;
+    cursor: pointer;
+}
+
+#yes {
+    background-color: red;
+    color: white;
+}
+
+#no {
+    background-color: black;
+    color: white;
+    position: absolute;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Popup */
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    text-align: center;
+    z-index: 1000;
+}
+</style>
+</head>
+
+<body>
+
+<h1>HEY WASIZA ❤️</h1>
+
+<p>
+It’s strange how someone I’ve never met, never seen in real life, and never even heard the voice of, can still mean this much to me. Yet here you are—living quietly in my thoughts, showing up in my smiles, and staying in my heart. We are miles apart, separated by screens and silence, but somehow our connection feels real, gentle, and warm. I don’t know what your voice sounds like, but I imagine it being calm and comforting. I don’t know how you look when you laugh, but I know you make me smile. Maybe fate is taking its time with us, maybe this distance is a test—but until the day I finally hear your voice or see you in front of me, I’ll keep choosing you in my thoughts, hoping, waiting, and believing that some connections don’t need meetings or words to be true.
+</p>
+
+<h2>Will you be my Valentine? 💘</h2>
+
+<button id="yes">YES</button>
+<button id="no">NO</button>
+
+<script>
+var noButton = document.getElementById("no");
+
+function moveButton() {
+    noButton.style.top = Math.random() * (window.innerHeight - 50) + "px";
+    noButton.style.left = Math.random() * (window.innerWidth - 100) + "px";
+}
+
+noButton.addEventListener("mouseover", moveButton);
+noButton.addEventListener("touchstart", function(e){
+    e.preventDefault();
+    moveButton();
+});
+
+// YES button popup
+document.getElementById("yes").addEventListener("click", function() {
+    var popup = document.createElement("div");
+    popup.className = "popup";
+    popup.innerHTML = `
+        <h2 style="color:red;">Yayyy Wasiza said YES!!! ❤️</h2>
+        <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" width="200">
+        <br><br>
+        <button onclick="this.parentElement.remove()">Close</button>
+    `;
+    document.body.appendChild(popup);
+});
+
+// Floating hearts
+setInterval(function() {
+    var heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+        heart.remove();
+    }, 5000);
+}, 500);
+</script>
+
+</body>
+</html>
